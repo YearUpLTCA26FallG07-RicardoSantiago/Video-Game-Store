@@ -1,3 +1,21 @@
+@font-face {
+    font-family: 'Cinzel Decorative';
+    src: url('../fonts/Cinzel_Decorative/CinzelDecorative-Regular.ttf');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Cinzel Decorative';
+    src: url('../fonts/Cinzel_Decorative/CinzelDecorative-Bold.ttf');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Cinzel Decorative';
+    src: url('../fonts/Cinzel_Decorative/CinzelDecorative-Black.ttf');
+    font-weight: 900;
+}
+
 header
 {
     display: flex;
@@ -17,10 +35,9 @@ header img
     height: 100%;
 }
 
-header div{
-    height: 100%;
+header > div {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
 }
 
 header #links
@@ -212,5 +229,39 @@ main > .content-form .cart-item
 .alert
 {
     margin-bottom: 2px !important;
+}
+
+/* Rick's Games Logo */
+.store-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: auto;
+    padding: 5px 10px;
+}
+
+.logo-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 0 10px #8F00FF,
+    0 0 20px #8F00FF;
+    white-space: nowrap;
+}
+
+.logo-subtitle {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #8F00FF;
+    letter-spacing: 18px;
+    padding-left: 18px;
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1;
+    height: auto;
 }
 

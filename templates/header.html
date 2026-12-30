@@ -1,7 +1,10 @@
 
 {{#loggedin}}
 <div id="links">
-    <img src="./images/logo.svg" alt="videogamestore logo">
+    <div class="store-logo">
+        <div class="logo-title">Rick's Games</div>
+        <div class="logo-subtitle">Shop</div>
+    </div>
     <a href="#" onclick="loadHome()">Home</a>
     <a href="#" onclick="editProfile()">Profile</a>
     <a href="#" onclick="showCart()">View Cart</a>
@@ -17,7 +20,10 @@
 {{/loggedin}}
 {{#loggedout}}
 <div id="links">
-    <img src="./images/logo.svg" alt="videogamestore logo">
+    <div class="store-logo">
+        <div class="logo-title">Rick's Games</div>
+        <div class="logo-subtitle">Shop</div>
+    </div>
     <a href="#" onclick="loadHome()">Home</a>
 </div>
 
