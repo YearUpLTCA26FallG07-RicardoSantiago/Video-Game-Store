@@ -160,6 +160,10 @@ class ShoppingCartService {
         quantityDiv.appendChild(plusButton);
         outerDiv.appendChild(quantityDiv);
 
+        let subtotal = document.createElement("div");
+        subtotal.classList.add("cart-subtotal");
+        subtotal.innerText = `Subtotal: $${item.lineTotal.toFixed(2)}`;
+        outerDiv.appendChild(subtotal);
 
         parent.appendChild(outerDiv);
     }

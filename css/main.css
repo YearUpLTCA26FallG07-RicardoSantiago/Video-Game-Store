@@ -25,8 +25,8 @@ header
     height: 10vh;
 
     padding: 5px 15px;
-    border-bottom: solid 1px #00ff41;
-    box-shadow: 5px 2px #00ff41;
+    border-bottom: solid 1px #8F00FF;
+    box-shadow: 0 2px 12px #8F00FF;
     background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
 }
 
@@ -54,7 +54,7 @@ header a {
 }
 
 header a:hover {
-    color: #00ff41;
+    color: #B366FF;
 }
 
 header {
@@ -173,17 +173,20 @@ main > .content-form .cart-item
     justify-content: space-between;
     padding: 0 10px 10px 10px;
 }
-.product  .photo > img
-{
-    width: 33%;
+.product .photo > img {
+    width: 145px;
+    height: 190px;
+    object-fit: cover;
+    object-position: center;
     cursor: pointer;
-    border: solid 1px #ccc;
+    border: 1px solid #3D3054;
+    border-radius: 6px;
 }
 
 .product .price
 {
     font-weight: 900;
-    color: #00ff41;
+    color: #D4AF37;
 }
 
 .modal-body img
@@ -329,4 +332,58 @@ main > .content-form .cart-item
     min-width: 30px;
     text-align: center;
 }
+
+/* Website Background */
+body {
+    background-color: #100D18;
+    color: #F5F3FF;
+}
+
+/* Product Cards */
+.product {
+    background-color: #1C1728;
+    border: 1px solid #3D3054;
+    color: #F5F3FF;
+}
+
+/* Filter Section */
+.filter-box {
+    background-color: #100D18;
+    color: #F5F3FF;
+}
+
+/* Shopping Cart */
+.cart-item {
+    background-color: #1C1728;
+    border: 1px solid #3D3054;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.content-form {
+    color: #F5F3FF;
+}
+
+/* Dropdown Menus and Input Fields */
+.form-select,
+.form-control {
+    background-color: #1C1728;
+    color: #F5F3FF;
+    border: 1px solid #3D3054;
+}
+
+.product .add-button button {
+    background-color: #D4AF37;
+    color: #100D18;
+    border: 1px solid #FFD700;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.product .add-button button:hover {
+    background-color: #FFE066;
+    box-shadow: 0 0 10px #FFD700;
+    color: #100D18;
+}
+
 
