@@ -61,20 +61,32 @@ header {
     color: #ffffff;
 }
 
-header .cart
-{
-    font-size: x-large;
-    padding-left: 10px;
-    padding-right: 10px;
+header .cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 28px;
+    margin-left: 20px;
+    margin-right: 15px;
     cursor: pointer;
 }
 
-header .cart #cart-items
-{
-    font-size: .7em;
-    height: 50%;
-    align-items: start;
-    padding-left: 5px;
+header .cart #cart-items {
+    position: absolute;
+    top: -12px;
+    right: -14px;
+    background-color: #8F00FF;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 8px #8F00FF;
 }
 
 main

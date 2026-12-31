@@ -133,12 +133,54 @@ class ShoppingCartService {
         descriptionDiv.innerText = item.product.description;
         outerDiv.appendChild(descriptionDiv);
 
-        let quantityDiv = document.createElement("div")
-        quantityDiv.innerText = `Quantity: ${item.quantity}`;
-        outerDiv.appendChild(quantityDiv)
+        let quantityDiv = document.createElement("div");
+        quantityDiv.classList.add("quantity-controls");
+
+// Decrease button
+        let minusButton = document.createElement("button");
+        minusButton.innerText = "−";
+        minusButton.disabled = item.quantity <= 1;
+        minusButton.addEventListener("click", () => {
+            this.updateQuantity(item.product.productId, item.quantity - 1);
+        });
+
+// Quantity display
+        let quantityText = document.createElement("span");
+        quantityText.innerText = item.quantity;
+
+// Increase button
+        let plusButton = document.createElement("button");
+        plusButton.innerText = "+";
+        plusButton.addEventListener("click", () => {
+            this.updateQuantity(item.product.productId, item.quantity + 1);
+        });
+
+        quantityDiv.appendChild(minusButton);
+        quantityDiv.appendChild(quantityText);
+        quantityDiv.appendChild(plusButton);
+        outerDiv.appendChild(quantityDiv);
 
 
         parent.appendChild(outerDiv);
+    }
+
+    updateQuantity(productId, quantity)
+    {
+        const url = `${config.baseUrl}/cart/products/${productId}`;
+
+        axios.put(url, { quantity: quantity })
+            .then(response => {
+                this.setCart(response.data);
+                this.updateCartDisplay();
+                this.loadCartPage();
+            })
+            .catch(error => {
+                const data = {
+                    error: "Update quantity failed."
+                };
+
+                templateBuilder.append("error", data, "errors");
+            });
     }
 
     clearCart()
@@ -176,8 +218,13 @@ class ShoppingCartService {
     updateCartDisplay()
     {
         try {
-            const itemCount = this.cart.items.length;
-            const cartControl = document.getElementById("cart-items")
+            let itemCount = 0;
+
+            this.cart.items.forEach(item => {
+                itemCount += item.quantity;
+            });
+
+            const cartControl = document.getElementById("cart-items");
 
             cartControl.innerText = itemCount;
         }
@@ -200,3 +247,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+
